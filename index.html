@@ -72,7 +72,7 @@ th{font:500 13px "Inter Tight",sans-serif;color:var(--mute);text-align:left;padd
 td{padding:16px 12px;border-bottom:1px solid var(--rule);vertical-align:baseline}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .idx tr{cursor:pointer}.idx tbody tr:hover{background:var(--field)}
-.idx td:nth-child(2){font:600 18px Archivo,sans-serif;font-stretch:112%}
+.idx td:first-child{font:600 18px Archivo,sans-serif;font-stretch:112%}
 .bub{display:inline-grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--ink);border-radius:50%;font:600 13px Archivo,sans-serif;white-space:nowrap}
 /* projects */
 .proj{border-top:1px solid var(--rule)}
@@ -218,7 +218,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vw .cap{font-size:14px;color:var(--mute)}
 .vw .ctr{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
 @media(max-width:900px){.hero,.proj .top,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}.tb{grid-template-columns:repeat(3,minmax(0,1fr))}.tb div:nth-child(4){border-left:0}.tb div:nth-child(n+4){border-top:1px solid var(--ink)}.strip .sheet{flex-basis:calc((100% - 24px)/3)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:0}.line::before{left:17px;right:auto;width:2px;top:0;bottom:0;height:auto}.st{display:grid;grid-template-columns:36px minmax(0,1fr);gap:18px;padding:0 0 18px}.st i{margin:0}.head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav nav{display:none}.tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tb div{border-left:1px solid var(--ink)!important;border-top:1px solid var(--ink)}.tb div:nth-child(odd){border-left:0!important}.tb div:nth-child(-n+2){border-top:0}.tb div:last-child{grid-column:1/-1;border-left:0!important}.strip .sheet{flex-basis:72%}.cols{grid-template-columns:minmax(0,1fr)}.qual li{grid-template-columns:minmax(0,1fr);gap:2px}.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot div:nth-child(3){border-left:0}.foot div:nth-child(n+3){border-top:1px solid var(--bg)}table{font-size:14px}.idx th:nth-child(4),.idx td:nth-child(4){display:none}.idx td:nth-child(2){font-size:16px}td,th{padding:12px 6px}.vw .cap{display:none}}
+@media(max-width:600px){.nav nav{display:none}.tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tb div{border-left:1px solid var(--ink)!important;border-top:1px solid var(--ink)}.tb div:nth-child(odd){border-left:0!important}.tb div:nth-child(-n+2){border-top:0}.tb div:last-child{grid-column:1/-1;border-left:0!important}.strip .sheet{flex-basis:72%}.cols{grid-template-columns:minmax(0,1fr)}.qual li{grid-template-columns:minmax(0,1fr);gap:2px}.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot div:nth-child(3){border-left:0}.foot div:nth-child(n+3){border-top:1px solid var(--bg)}table{font-size:14px}.idx th:nth-child(3),.idx td:nth-child(3){display:none}.idx td:first-child{font-size:16px}td,th{padding:12px 6px}.vw .cap{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -228,7 +228,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <a class="mark" href="#top">Alexsandra Balisi</a>
     <nav aria-label="Sections"><a href="#work">Work</a><a href="#visual">3D</a><a href="#graphics">Graphics</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
     <button class="btn ghost" id="editBtn" type="button" hidden>Edit</button>
-    <button class="btn" id="present" type="button">Present ▸</button>
   </div>
 </header>
 
@@ -263,12 +262,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="band" id="work" style="padding-top:clamp(24px,4vw,56px)">
   <div class="wrap">
     <div class="head">
-      <h2>Drawing index</h2>
-      <p class="mute" style="margin:0">Four document sets from shop drawing to as-built, across three countries. Select a row to open the project. Drawings are shown in greyscale; hover to see the original colour coding, click to zoom.</p>
+      <h2>Projects</h2>
+      <p class="mute" style="margin:0"><span id="idxCount">Five</span> document sets from shop drawing to as-built, across three countries. Select a row to open the project. Drawings are shown in greyscale; hover to see the original colour coding, click to zoom.</p>
     </div>
     <div class="scroll">
       <table class="idx">
-        <thead><tr><th>Sheet</th><th>Project</th><th>Location</th><th>Type</th><th class="n">Year</th><th class="n">Pages</th></tr></thead>
+        <thead><tr><th>Project</th><th>Location</th><th>Type</th><th class="n">Year</th><th class="n">Pages</th></tr></thead>
         <tbody id="idx"></tbody>
       </table>
     </div>
@@ -471,13 +470,13 @@ document.getElementById('logos').innerHTML=LOGOS.map(l=>`<figure data-i="${gx2(l
 document.getElementById('posters').innerHTML=[1,2,3,4,5,6,7,8,9].map(k=>`<figure data-i="${gx2('gd/poster-'+k+'.png')}"><img src="gd/poster-${k}.png" alt="Ascendant Global Credit Group campaign poster ${k}" loading="lazy"></figure>`).join('');
 document.getElementById('vis').innerHTML=V.map(g=>`<div class="vg"><div><h3>${esc(g.t)}</h3><p>${esc(g.s)}</p></div><div class="pics">${g.imgs.map((m,k)=>`<figure class="sheet${g.dw?' dw':''}" data-i="${ix(m[0])}"${k===0&&g.imgs.length%2?' style="grid-column:1/-1"':''}><img src="${esc(src(m[0]))}" alt="${esc(m[1])}" loading="lazy"><figcaption>${esc(m[1])}</figcaption></figure>`).join('')}</div></div>`).join('');
 const at=(p,k)=>ALL.findIndex(a=>a.p===p.name&&a.f===src(p.imgs[k][0]));
+{const w=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],n=P.length;document.getElementById('idxCount').textContent=n<w.length?w[n]:String(n)}
 document.getElementById('tbSheets').textContent=P.reduce((a,p)=>a+(+p.pages||0),0);
-document.getElementById('idx').innerHTML=P.map(p=>`<tr data-go="${esc(p.id)}" tabindex="0"><td><span class="bub">${esc(p.no)}</span></td><td>${esc(p.name)}</td><td>${esc(p.place)}</td><td>${esc(p.type)}</td><td class="n">${esc(p.year)}</td><td class="n">${esc(p.pages)}</td></tr>`).join('');
+document.getElementById('idx').innerHTML=P.map(p=>`<tr data-go="${esc(p.id)}" tabindex="0"><td>${esc(p.name)}</td><td>${esc(p.place)}</td><td>${esc(p.type)}</td><td class="n">${esc(p.year)}</td><td class="n">${esc(p.pages)}</td></tr>`).join('');
 document.getElementById('projects').innerHTML=P.map((p,pi)=>`
 <section class="band proj" id="${esc(p.id)}"><div class="wrap top">
  <div>
-  <span class="bub">${esc(p.no)}</span>
-  <h2 style="margin-top:18px">${esc(p.name)}</h2>
+  <h2>${esc(p.name)}</h2>
   <dl class="meta"><dt>Location</dt><dd>${esc(p.place)}</dd><dt>Stage</dt><dd>${esc(p.stage)}</dd><dt>Year</dt><dd>${esc(p.year)}</dd><dt>Credits</dt><dd>${esc(p.credit)}</dd></dl>
   <p>${esc(p.text)}</p>
   <div class="fact">${p.facts.map(f=>`<div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div>`).join('')}</div>
@@ -518,7 +517,6 @@ document.getElementById('vwX').onclick=close;
 document.getElementById('vwP').onclick=()=>show(cur-1);
 document.getElementById('vwN2').onclick=()=>show(cur+1);
 document.getElementById('vwZ').onclick=()=>{if(pz)pz.reset()};
-document.getElementById('present').onclick=()=>{open(0);try{const q=vw.requestFullscreen&&vw.requestFullscreen();if(q&&q.catch)q.catch(()=>{})}catch(e){}};
 I.addEventListener('dblclick',()=>{if(pz)pz.getScale()>1?pz.reset():pz.zoom(2.5,{animate:true})});
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 
@@ -580,8 +578,8 @@ function drawEd(){
  document.querySelectorAll('.ed-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
  let h='';
  if(tab==='P'){
-  h=`<p class="note">Projects appear in the sheet index and as full sections, in this order. The first sheet is the large one.</p>`+WK.P.map((p,i)=>`<details class="card" data-k="P${i}"${openSet.has('P'+i)?' open':''}><summary><span class="bub">${esc(p.no||'—')}</span><span>${esc(p.name||'Untitled project')}</span><span class="sp"></span>${ctl('P',i,WK.P.length)}</summary>
-  <div class="f">${fld('Sheet no.',`P.${i}.no`,p.no)}${fld('Project name',`P.${i}.name`,p.name)}${fld('Location',`P.${i}.place`,p.place)}${fld('Type',`P.${i}.type`,p.type)}${fld('Year',`P.${i}.year`,p.year)}${fld('Pages in the set',`P.${i}.pages`,p.pages,{num:1})}${fld('Stage',`P.${i}.stage`,p.stage,{w:1})}${fld('Description',`P.${i}.text`,p.text,{area:1,w:1})}${fld('Credits',`P.${i}.credit`,p.credit,{w:1})}${fld('Scope, one per line',`P.${i}.scope`,p.scope.join('\n'),{area:1,kind:'lines'})}${fld('Key facts, one per line: number | label',`P.${i}.facts`,p.facts.map(f=>f.join(' | ')).join('\n'),{area:1,kind:'facts'})}</div>
+  h=`<p class="note">Projects appear in the project list and as full sections, in this order. The first sheet is the large one.</p>`+WK.P.map((p,i)=>`<details class="card" data-k="P${i}"${openSet.has('P'+i)?' open':''}><summary><span>${esc(p.name||'Untitled project')}</span><span class="sp"></span>${ctl('P',i,WK.P.length)}</summary>
+  <div class="f">${fld('Project name',`P.${i}.name`,p.name)}${fld('Location',`P.${i}.place`,p.place)}${fld('Type',`P.${i}.type`,p.type)}${fld('Year',`P.${i}.year`,p.year)}${fld('Pages in the set',`P.${i}.pages`,p.pages,{num:1})}${fld('Stage',`P.${i}.stage`,p.stage,{w:1})}${fld('Description',`P.${i}.text`,p.text,{area:1,w:1})}${fld('Credits',`P.${i}.credit`,p.credit,{w:1})}${fld('Scope, one per line',`P.${i}.scope`,p.scope.join('\n'),{area:1,kind:'lines'})}${fld('Key facts, one per line: number | label',`P.${i}.facts`,p.facts.map(f=>f.join(' | ')).join('\n'),{area:1,kind:'facts'})}</div>
   ${imgList(`P.${i}.imgs`,p.imgs,'P')}</details>`).join('')+`<button class="btn" type="button" data-act="addP">Add project</button>`}
  else if(tab==='V'){
   h=`<p class="note">Groups in the “3D, interiors and joinery” section. Tick “Drawings” for line drawings; leave it off for renders.</p>`+WK.V.map((g,i)=>`<details class="card" data-k="V${i}"${openSet.has('V'+i)?' open':''}><summary><span>${esc(g.t||'Untitled group')}</span><span class="mute">${g.imgs.length} images</span><span class="sp"></span>${ctl('V',i,WK.V.length)}</summary>
