@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Alexsandra Balisi Portfolio</title>
+<meta name="description" content="Architectural drafter and graphic designer: shop drawings, as-builts and joinery details for luxury retail and corporate fit-outs in the Philippines, Singapore and Malaysia, plus 3D renders and brand work.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alexsandra San Luis Balisi · Architectural Drafter & Graphic Designer">
+<meta property="og:description" content="Shop drawings, as-builts and joinery details for luxury retail and corporate fit-outs, plus 3D renders and brand work.">
+<meta property="og:url" content="https://alexsandrabalisi25-jpg.github.io/alexsandra-portfolio/">
+<meta property="og:image" content="https://alexsandrabalisi25-jpg.github.io/alexsandra-portfolio/img/shp-holding.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,300..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -145,6 +152,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .reach small{display:block;font:400 13px "Inter Tight",sans-serif;opacity:.65;margin-bottom:4px}
 @media(max-width:1100px){.reach{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.reach{grid-template-columns:minmax(0,1fr)}}
+.cform{margin-top:56px;padding-top:40px;border-top:1px solid color-mix(in srgb,var(--bg) 35%,var(--ink));max-width:900px}
+.cform h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:20px}
+.cgrid label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.cgrid label.w{grid-column:1/-1}
+.cgrid .opt{text-transform:none;letter-spacing:0;opacity:.7}
+.cgrid input,.cgrid select,.cgrid textarea{font:16px/1.5 "Inter Tight",sans-serif;color:var(--bg);background:transparent;border:1px solid color-mix(in srgb,var(--bg) 40%,var(--ink));border-radius:0;padding:11px 12px;min-height:46px;text-transform:none;letter-spacing:0;width:100%}
+.cgrid select option{color:#0b0b0b;background:#fff}
+.cgrid textarea{resize:vertical;min-height:150px}
+.cgrid input:focus,.cgrid select:focus,.cgrid textarea:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--bg)}
+.cgrid [aria-invalid=true]{border-color:var(--red)}
+.cgrid .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cform .cta{margin-top:20px;align-items:center}
+#cStatus{font-size:15px}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--bg);margin-top:56px}
 .foot div{padding:12px 14px;border-left:1px solid var(--bg);font-size:14px}.foot div:first-child{border-left:0}
 .foot small{display:block;opacity:.65;font-size:13px}
@@ -333,6 +355,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <a href="https://www.upwork.com/freelancers/~01fe8af0809bdacbe5"><small>Upwork</small>Hire me from $20/hr ↗</a>
     </div>
     <div class="cta"><button class="btn" type="button" id="copyMail">Copy email address</button><a class="btn ghost" href="#work">Back to the work</a><span id="copied" class="mute" style="align-self:center;font-size:14px" aria-live="polite"></span></div>
+    <form class="cform" id="cform" novalidate>
+      <h3>Send a message</h3>
+      <p class="mute">It goes straight to my inbox. I reply within one working day.</p>
+      <div class="cgrid">
+        <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label><span>Company <span class="opt">(optional)</span></span><input name="company" type="text" autocomplete="organization" maxlength="120"></label>
+        <label>What do you need?<select name="project">
+          <option>Shop drawings</option><option>As-built drawings</option><option>Joinery / millwork details</option><option>Permit or design set</option><option>3D model or renders</option><option>Graphic design</option><option>Something else</option></select></label>
+        <label class="w">Message<textarea name="message" rows="6" required maxlength="5000" placeholder="Project, location, scope, deadline, and any files or links."></textarea></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <div class="cta"><button class="btn" type="submit" id="cSend">Send message</button><span id="cStatus" class="mute" role="status" aria-live="polite"></span></div>
+    </form>
     <div class="foot">
       <div><small>Name</small>Alexsandra San Luis Balisi</div>
       <div><small>Discipline</small>Architectural drafting · Graphic design</div>
@@ -485,6 +521,29 @@ document.getElementById('vwZ').onclick=()=>{if(pz)pz.reset()};
 document.getElementById('present').onclick=()=>{open(0);try{const q=vw.requestFullscreen&&vw.requestFullscreen();if(q&&q.catch)q.catch(()=>{})}catch(e){}};
 I.addEventListener('dblclick',()=>{if(pz)pz.getScale()>1?pz.reset():pz.zoom(2.5,{animate:true})});
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+/* contact form: delivered to Gmail through FormSubmit */
+{
+ const f=document.getElementById('cform'),st=document.getElementById('cStatus'),btn=document.getElementById('cSend');
+ const say=t=>{st.textContent=t};
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  let bad=null;
+  f.querySelectorAll('[required]').forEach(el=>{const ok=el.value.trim()&&(el.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el});
+  if(bad){say(bad.type==='email'?'Please enter a valid email address.':'Please fill in your name, email and message.');bad.focus();return}
+  if(f._honey.value){say('Thanks, your message was sent.');f.reset();return}
+  const d=Object.fromEntries(new FormData(f));
+  const body={name:d.name.trim(),email:d.email.trim(),company:d.company.trim(),project:d.project,message:d.message.trim(),
+   _replyto:d.email.trim(),_subject:'Portfolio enquiry: '+d.project+' from '+d.name.trim(),_template:'table',_captcha:'false'};
+  btn.disabled=true;say('Sending…');
+  try{
+   const r=await fetch('https://formsubmit.co/ajax/alexsandra.balisi25@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&String(j.success)==='true'){say('Thanks, your message was sent. I will reply by email soon.');f.reset();f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'))}
+   else say('Sorry, it could not be sent just now. Please email me at alexsandra.balisi25@gmail.com.');
+  }catch(err){say('Sorry, it could not be sent just now. Please email me at alexsandra.balisi25@gmail.com.')}
+  btn.disabled=false});
+}
 
 /* saved content + owner-only editor */
 let db=null,assets=null,edOpen=false,usingSaved=false;
