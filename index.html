@@ -524,7 +524,14 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')
 {
  const f=document.getElementById('cform'),st=document.getElementById('cStatus'),btn=document.getElementById('cSend');
  const say=t=>{st.textContent=t};
+ /* claude.ai blocks calls to outside services, so send visitors to the live site's form */
+ if(typeof claude!=='undefined'){
+  f.querySelector('.cgrid').remove();
+  f.querySelector('p.mute').textContent='The message form works on the public site. It goes straight to my inbox, and I reply within one working day.';
+  f.querySelector('.cta').innerHTML='<a class="btn" href="https://alexsandrabalisi25-jpg.github.io/alexsandra-portfolio/#contact" target="_blank" rel="noopener">Open the message form</a><span class="mute" style="align-self:center;font-size:14px">Or email alexsandra.balisi25@gmail.com</span>';
+ }
  f.addEventListener('submit',async e=>{
+  if(typeof claude!=='undefined'){e.preventDefault();return}
   e.preventDefault();
   let bad=null;
   f.querySelectorAll('[required]').forEach(el=>{const ok=el.value.trim()&&(el.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el});
