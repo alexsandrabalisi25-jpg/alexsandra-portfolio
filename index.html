@@ -542,7 +542,8 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')
    _replyto:d.email.trim(),_subject:'Portfolio enquiry: '+d.project+' from '+d.name.trim(),_template:'table',_captcha:'false'};
   btn.disabled=true;say('Sending…');
   try{
-   const r=await fetch('https://formsubmit.co/ajax/alexsandra.balisi25@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
+   const r=await fetch('https://formsubmit.co/ajax/alexsandra.balisi25@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ac.signal}).finally(()=>clearTimeout(tm));
    const j=await r.json().catch(()=>({}));
    if(r.ok&&String(j.success)==='true'){say('Thanks, your message was sent. I will reply by email soon.');f.reset();f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'))}
    else say('Sorry, it could not be sent just now. Please email me at alexsandra.balisi25@gmail.com.');
